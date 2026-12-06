@@ -10,5 +10,5 @@ def test_greet_returns_greeting() -> None:
 
 
 def test_greet_rejects_empty() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must not be empty"):
         greet("")

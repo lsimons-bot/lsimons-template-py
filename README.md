@@ -36,7 +36,8 @@ Project template for Python CLI tools with standardized tooling.
 ## Included Configuration
 
 - **Python 3.15+** required
-- **ruff** for linting and formatting (line-length: 100)
+- **ruff** for linting and formatting (line-length: 100); the rule set is
+  documented in `pyproject.toml` under `[tool.ruff.lint]`
 - **basedpyright** strict mode for type checking
 - **pytest** with an 80% coverage floor
 - **GitHub Actions CI** on push/PR to main, with actions pinned to

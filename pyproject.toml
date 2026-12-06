@@ -36,13 +36,29 @@ target-version = "py315"
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I isort, N pep8-naming, UP pyupgrade,
 # B bugbear, C4 comprehensions, SIM simplify, PTH pathlib,
-# RUF ruff-specific.
+# RUF ruff-specific, ANN annotations (every signature typed, Any
+# discouraged), PGH pygrep-hooks (no blanket type: ignore / noqa),
+# BLE blind-except (no bare `except Exception`), ERA eradicate
+# (no commented-out code), C90 mccabe complexity (default max 10),
+# PT pytest style, RET return consistency, PIE misc. cleanups,
+# DTZ naive-datetime bans, A builtin shadowing, PERF performance
+# anti-patterns, FURB refurb modernisations, ARG unused arguments,
+# S bandit security checks.
 #
 # PTH is the opinionated one: PTH123 bans the builtin `open()` in favour
 # of `Path.open()`. That is the intended default here, but it is a whole
 # -project constraint — a derived project that disagrees should drop
 # "PTH" from this list rather than sprinkle `# noqa: PTH123`.
-select = ["E", "F", "I", "W", "N", "UP", "B", "C4", "SIM", "PTH", "RUF"]
+select = ["E", "F", "I", "W", "N", "UP", "B", "C4", "SIM", "PTH", "RUF",
+          "ANN", "PGH", "BLE", "ERA", "C90", "PT", "RET", "PIE", "DTZ", "A",
+          "PERF", "FURB", "ARG", "S"]
+# S603/S607 flag every subprocess call / bare executable name; pure noise for CLI tools.
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: assert is the idiom (S101), fixtures/mocks have unused args (ARG),
+# and test helpers may legitimately take Any (ANN401).
+"tests/**" = ["S101", "ARG", "ANN401"]
 
 [tool.basedpyright]
 pythonVersion = "3.15"
